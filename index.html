@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Il Mio Planner Lavorativo</title>
+    <!-- Link al file manifest -->
+    <link rel="manifest" href="manifest.json">
+    <!-- Colore per la barra di stato su iOS -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="#005a9c">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Planner Lavorativo</h1>
+        <p>Aggiungi e visualizza i tuoi impegni scolastici e di formazione.</p>
+
+        <!-- Modulo per aggiungere un nuovo impegno -->
+        <form id="event-form">
+            <h2>Nuovo Impegno</h2>
+            <div class="form-grid">
+                <input type="date" id="event-date" required>
+                <input type="time" id="start-time" required>
+                <input type="time" id="end-time" required>
+                <select id="event-type" required>
+                    <option value="lezione">Lezione</option>
+                    <option value="formazione">Formazione</option>
+                </select>
+            </div>
+            <textarea id="event-description" placeholder="Descrizione o argomento..." required></textarea>
+            <button type="submit">Aggiungi Impegno</button>
+        </form>
+
+        <!-- Contenitore dove verranno mostrati gli impegni -->
+        <div class="schedule-container" id="schedule-container">
+            <h2>I Miei Impegni</h2>
+            <!-- Gli impegni verranno inseriti qui da JavaScript -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    
+    <!-- Script per registrare il Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(registration => {
+                        console.log('Service Worker registrato con successo:', registration.scope);
+                    })
+                    .catch(err => {
+                        console.log('Registrazione del Service Worker fallita:', err);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>
